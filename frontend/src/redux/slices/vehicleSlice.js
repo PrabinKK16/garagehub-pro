@@ -2,86 +2,131 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import vehicleService from "@services/vehicleService";
 import toast from "react-hot-toast";
 
-export const fetchVehicles = createAsyncThunk("vehicle/fetchAll", async (params, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.getVehicles(params);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to fetch vehicles");
-  }
-});
+export const fetchVehicles = createAsyncThunk(
+  "vehicle/fetchAll",
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.getVehicles(params);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch vehicles",
+      );
+    }
+  },
+);
 
-export const fetchVehicleById = createAsyncThunk("vehicle/fetchById", async (id, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.getVehicleById(id);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to fetch vehicle");
-  }
-});
+export const fetchVehicleById = createAsyncThunk(
+  "vehicle/fetchById",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.getVehicleById(id);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch vehicle",
+      );
+    }
+  },
+);
 
-export const createVehicle = createAsyncThunk("vehicle/create", async (data, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.createVehicle(data);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to create vehicle");
-  }
-});
+export const createVehicle = createAsyncThunk(
+  "vehicle/create",
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.createVehicle(data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to create vehicle",
+      );
+    }
+  },
+);
 
-export const updateVehicle = createAsyncThunk("vehicle/update", async ({ id, data }, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.updateVehicle(id, data);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to update vehicle");
-  }
-});
+export const updateVehicle = createAsyncThunk(
+  "vehicle/update",
+  async ({ id, data }, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.updateVehicle(id, data);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to update vehicle",
+      );
+    }
+  },
+);
 
-export const deleteVehicle = createAsyncThunk("vehicle/delete", async (id, { rejectWithValue }) => {
-  try {
-    await vehicleService.deleteVehicle(id);
-    return id;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to delete vehicle");
-  }
-});
+export const deleteVehicle = createAsyncThunk(
+  "vehicle/delete",
+  async (id, { rejectWithValue }) => {
+    try {
+      await vehicleService.deleteVehicle(id);
+      return id;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to delete vehicle",
+      );
+    }
+  },
+);
 
-export const uploadVehicleImage = createAsyncThunk("vehicle/uploadImage", async ({ id, formData }, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.uploadVehicleImage(id, formData);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to upload image");
-  }
-});
+export const uploadVehicleImage = createAsyncThunk(
+  "vehicle/uploadImage",
+  async ({ id, formData }, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.uploadVehicleImage(id, formData);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to upload image",
+      );
+    }
+  },
+);
 
-export const toggleFavorite = createAsyncThunk("vehicle/toggleFavorite", async (id, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.toggleFavorite(id);
-    return response.data;
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to update favorite");
-  }
-});
+export const toggleFavorite = createAsyncThunk(
+  "vehicle/toggleFavorite",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.toggleFavorite(id);
+      return response.data;
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to update favorite",
+      );
+    }
+  },
+);
 
-export const fetchVehicleHealth = createAsyncThunk("vehicle/fetchHealth", async (id, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.getVehicleHealth(id);
-    return { id, health: response.data };
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to fetch health score");
-  }
-});
+export const fetchVehicleHealth = createAsyncThunk(
+  "vehicle/fetchHealth",
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.getVehicleHealth(id);
+      return { id, health: response.data };
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch health score",
+      );
+    }
+  },
+);
 
-export const fetchVehicleTimeline = createAsyncThunk("vehicle/fetchTimeline", async ({ id, params }, { rejectWithValue }) => {
-  try {
-    const response = await vehicleService.getVehicleTimeline(id, params);
-    return { id, timeline: response.data };
-  } catch (err) {
-    return rejectWithValue(err.response?.data?.message || "Failed to fetch timeline");
-  }
-});
+export const fetchVehicleTimeline = createAsyncThunk(
+  "vehicle/fetchTimeline",
+  async ({ id, params }, { rejectWithValue }) => {
+    try {
+      const response = await vehicleService.getVehicleTimeline(id, params);
+      return { id, timeline: response.data };
+    } catch (err) {
+      return rejectWithValue(
+        err.response?.data?.message || "Failed to fetch timeline",
+      );
+    }
+  },
+);
 
 const initialState = {
   vehicles: [],
@@ -179,7 +224,9 @@ const vehicleSlice = createSlice({
       })
       .addCase(updateVehicle.fulfilled, (state, action) => {
         state.isUpdating = false;
-        const index = state.vehicles.findIndex((v) => v._id === action.payload.vehicle._id);
+        const index = state.vehicles.findIndex(
+          (v) => v._id === action.payload.vehicle._id,
+        );
         if (index !== -1) state.vehicles[index] = action.payload.vehicle;
         if (state.currentVehicle?._id === action.payload.vehicle._id) {
           state.currentVehicle = action.payload.vehicle;
@@ -208,18 +255,43 @@ const vehicleSlice = createSlice({
         toast.error(action.payload);
       })
       .addCase(uploadVehicleImage.fulfilled, (state, action) => {
-        const index = state.vehicles.findIndex((v) => v._id === action.payload.vehicle._id);
+        const index = state.vehicles.findIndex(
+          (v) => v._id === action.payload.vehicle._id,
+        );
         if (index !== -1) state.vehicles[index] = action.payload.vehicle;
         if (state.currentVehicle?._id === action.payload.vehicle._id) {
           state.currentVehicle = action.payload.vehicle;
         }
         toast.success("Image uploaded");
       })
+      .addCase(toggleFavorite.pending, (state, action) => {
+        // Optimistic update — flip immediately without waiting for API
+        const id = action.meta.arg;
+        const index = state.vehicles.findIndex((v) => v._id === id);
+        if (index !== -1)
+          state.vehicles[index].isFavorite = !state.vehicles[index].isFavorite;
+        if (state.currentVehicle?._id === id) {
+          state.currentVehicle.isFavorite = !state.currentVehicle.isFavorite;
+        }
+      })
       .addCase(toggleFavorite.fulfilled, (state, action) => {
-        const index = state.vehicles.findIndex((v) => v._id === action.payload.vehicle._id);
-        if (index !== -1) state.vehicles[index] = action.payload.vehicle;
-        if (state.currentVehicle?._id === action.payload.vehicle._id) {
-          state.currentVehicle = action.payload.vehicle;
+        // Sync with server response to make sure we're in the right state
+        const id = action.meta.arg;
+        const index = state.vehicles.findIndex((v) => v._id === id);
+        if (index !== -1)
+          state.vehicles[index].isFavorite = action.payload.isFavorite;
+        if (state.currentVehicle?._id === id) {
+          state.currentVehicle.isFavorite = action.payload.isFavorite;
+        }
+      })
+      .addCase(toggleFavorite.rejected, (state, action) => {
+        // Revert optimistic update on failure
+        const id = action.meta.arg;
+        const index = state.vehicles.findIndex((v) => v._id === id);
+        if (index !== -1)
+          state.vehicles[index].isFavorite = !state.vehicles[index].isFavorite;
+        if (state.currentVehicle?._id === id) {
+          state.currentVehicle.isFavorite = !state.currentVehicle.isFavorite;
         }
       })
       .addCase(fetchVehicleHealth.fulfilled, (state, action) => {
@@ -231,5 +303,11 @@ const vehicleSlice = createSlice({
   },
 });
 
-export const { clearCurrentVehicle, setFilters, clearFilters, setPage, clearError } = vehicleSlice.actions;
+export const {
+  clearCurrentVehicle,
+  setFilters,
+  clearFilters,
+  setPage,
+  clearError,
+} = vehicleSlice.actions;
 export default vehicleSlice.reducer;

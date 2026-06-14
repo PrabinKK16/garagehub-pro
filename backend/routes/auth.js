@@ -1,5 +1,14 @@
 import { Router } from "express";
-import { register, login, logout, refreshToken, forgotPassword, resetPassword, changePassword, getMe } from "../controllers/authController.js";
+import {
+  register,
+  login,
+  logout,
+  refreshToken,
+  forgotPassword,
+  resetPassword,
+  changePassword,
+  getMe,
+} from "../controllers/authController.js";
 import { protect } from "../middleware/auth.js";
 import { authLimiter } from "../middleware/rateLimiter.js";
 

@@ -10,7 +10,7 @@ import AppTopbar from "@components/navigation/AppTopbar";
 export default function AppLayout() {
   const dispatch = useDispatch();
   const { pathname } = useLocation();
-  const { sidebarCollapsed } = useSelector((s) => s.ui);
+  const { sidebarCollapsed, darkMode } = useSelector((s) => s.ui);
 
   useEffect(() => {
     dispatch(fetchProfile());
@@ -21,18 +21,14 @@ export default function AppLayout() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
+  const bg = darkMode ? "#020617" : "#f8fafc";
+  const sidebarW = sidebarCollapsed ? 72 : 256;
+
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-slate-950">
+    <div style={{ minHeight: "100vh", display: "flex", background: bg }}>
       <AppSidebar />
-
-      <div
-        className="flex-1 flex flex-col min-w-0 transition-all duration-300"
-        style={{
-          marginLeft: sidebarCollapsed ? "72px" : "256px",
-        }}
-      >
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0, marginLeft: sidebarW, transition: "margin-left 0.3s ease" }}>
         <AppTopbar />
-
         <AnimatePresence mode="wait">
           <motion.main
             key={pathname}
@@ -40,7 +36,7 @@ export default function AppLayout() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="flex-1 p-6 lg:p-8"
+            style={{ flex: 1, padding: "24px 32px" }}
           >
             <Outlet />
           </motion.main>

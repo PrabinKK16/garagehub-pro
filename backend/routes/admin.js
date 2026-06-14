@@ -1,6 +1,13 @@
 import { Router } from "express";
 import { protect, adminOnly } from "../middleware/auth.js";
-import { getStats, getUsers, getUserById, updateUserRole, deleteUser, getAdminReports } from "../controllers/adminController.js";
+import {
+  getStats,
+  getUsers,
+  getUserById,
+  updateUserRole,
+  deleteUser,
+  getAdminReports,
+} from "../controllers/adminController.js";
 import { getAllReminders } from "../controllers/reminderController.js";
 
 const router = Router();

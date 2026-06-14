@@ -1,11 +1,12 @@
 import nodemailer from "nodemailer";
 
-const createTransporter = () => nodemailer.createTransporter({
-  host: process.env.EMAIL_HOST,
-  port: process.env.EMAIL_PORT,
-  secure: process.env.EMAIL_PORT == 465,
-  auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
-});
+const createTransporter = () =>
+  nodemailer.createTransporter({
+    host: process.env.EMAIL_HOST,
+    port: process.env.EMAIL_PORT,
+    secure: process.env.EMAIL_PORT == 465,
+    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+  });
 
 export const sendEmail = async ({ to, subject, html }) => {
   if (process.env.NODE_ENV === "development" && !process.env.EMAIL_USER) {
@@ -15,7 +16,9 @@ export const sendEmail = async ({ to, subject, html }) => {
   const transporter = createTransporter();
   await transporter.sendMail({
     from: process.env.EMAIL_FROM || "GarageHub Pro <noreply@garagehubpro.com>",
-    to, subject, html,
+    to,
+    subject,
+    html,
   });
 };
 
@@ -28,7 +31,11 @@ export const sendPasswordResetEmail = async (email, firstName, resetUrl) => {
       <a href="${resetUrl}" style="display:inline-block;background:linear-gradient(135deg,#2563EB,#0EA5E9);color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;margin:20px 0">Reset Password</a>
       <p style="color:#475569;font-size:13px">If you didn't request this, ignore this email.</p>
     </div>`;
-  await sendEmail({ to: email, subject: "Reset your GarageHub Pro password", html });
+  await sendEmail({
+    to: email,
+    subject: "Reset your GarageHub Pro password",
+    html,
+  });
 };
 
 export const sendWelcomeEmail = async (email, firstName) => {
